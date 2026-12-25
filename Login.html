@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>JayTracks - Personal Finance</title>
+
+    <link rel="stylesheet" href="Login.css">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- BRAND HEADER -->
+    <header class="header">
+        <a href="Home.html" class="logo">
+            <span class="logo-icon">J</span>
+            <span>Jay<span class="green">Tracks</span></span>
+        </a>
+
+        <span class="header-label">PERSONAL FINANCE MANAGEMENT</span>
+    </header>
+
+    <!-- AUTHENTICATION AREA -->
+    <main class="auth-layout">
+
+        <!-- LEFT SIDE -->
+        <section class="intro-section">
+
+            <span class="eyebrow">YOUR MONEY. YOUR CONTROL.</span>
+
+            <h1>
+                Take control of
+                your <span class="green">financial</span>
+                future.
+            </h1>
+
+            <p class="intro-description">
+                Track your expenses, manage your budget,
+                monitor your savings, and make smarter
+                financial decisions with JayTracks.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <div>
+                        <h3>Track Your Expenses</h3>
+                        <p>Monitor your daily spending.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">💰</span>
+                    <div>
+                        <h3>Manage Your Budget</h3>
+                        <p>Stay within your financial limits.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <div>
+                        <h3>Reach Your Savings Goals</h3>
+                        <p>Build better money habits.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="intro-footer">
+                SIMPLE FINANCES. BETTER DECISIONS.
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="auth-section">
+
+            <div class="auth-card">
+
+                <div class="mobile-logo">
+                    <span class="logo-icon">J</span>
+                    Jay<span class="green">Tracks</span>
+                </div>
+
+                <!-- LOGIN -->
+                <section id="loginSection">
+
+                    <div class="form-heading">
+                        <span class="form-label">WELCOME BACK</span>
+                        <h2>Sign in to your account</h2>
+                        <p>Enter your details to continue.</p>
+                    </div>
+
+                    <form id="loginForm">
+
+                        <label for="loginEmail">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <label for="loginPassword">Password</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('loginPassword', this)">
+                                Show
+                            </button>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-option">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+
+                            <button type="button"
+                                class="text-button"
+                                onclick="forgotPassword()">
+                                Forgot password?
+                            </button>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Sign In <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <p id="loginMessage" class="message"></p>
+
+                    <div class="form-switch">
+                        Don't have an account?
+                        <button onclick="showSignup()">Create Account</button>
+                    </div>
+
+                </section>
+
+                <!-- SIGN UP -->
+                <section id="signupSection" class="hidden">
+
+                    <div class="form-heading">
+                        <span class="form-label">GET STARTED</span>
+                        <h2>Create your account</h2>
+                        <p>Start managing your finances today.</p>
+                    </div>
+
+                    <form id="signupForm">
+
+                        <label for="signupName">Full Name</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input
+                                type="text"
+                                id="signupName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <label for="signupEmail">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <label for="signupPassword">Create Password</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('signupPassword', this)">
+                                Show
+                            </button>
+                        </div>
+
+                        <div class="strength-container">
+                            <div class="strength-bar">
+                                <span id="strengthFill"></span>
+                            </div>
+                            <p id="strengthText">Password strength</p>
+                        </div>
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Create Account <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <p id="signupMessage" class="message"></p>
+
+                    <div class="form-switch">
+                        Already have an account?
+                        <button onclick="showLogin()">Sign In</button>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <p class="security-note">
+                🔐 Your personal finance journey starts here.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 JayTracks. Personal Finance Management.
+    </footer>
+
+</div>
+
+<script src="Login.js"></script>
+
+</body>
+</html>

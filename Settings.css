@@ -1,0 +1,685 @@
+
+/* =====================================
+   JAYTRACKS - SETTINGS CSS
+===================================== */
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 100vh;
+    background: #1f2937;
+    border-right: 1px solid #374151;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 18px;
+    border-bottom: 1px solid #374151;
+}
+
+.sidebar-header h2 {
+    color: #4ade80;
+    font-size: 23px;
+}
+
+.close-btn {
+    background: transparent;
+    color: #9ca3af;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 18px;
+    border-bottom: 1px solid #374151;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    background: #374151;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-user h3 {
+    font-size: 15px;
+}
+
+.sidebar-user p {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.sidebar-nav {
+    padding: 18px 12px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.menu-label {
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 12px 10px;
+    margin-top: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    color: #d1d5db;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link span {
+    width: 23px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: #374151;
+    color: white;
+}
+
+.nav-link.active {
+    background: #16a34a;
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid #374151;
+}
+
+.sidebar-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: rgba(239, 68, 68, .1);
+    border: 1px solid rgba(239, 68, 68, .3);
+    color: #f87171;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.sidebar-logout:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* =====================================
+   SIDEBAR OVERLAY
+===================================== */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999;
+    transition: .3s;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 25px;
+    background: #111827;
+    border-bottom: 1px solid #374151;
+    width: 100%;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header h1 {
+    color: #4ade80;
+    font-size: 26px;
+}
+
+.header-right {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.menu-btn {
+    background: #1f2937;
+    color: #4ade80;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.menu-btn:hover {
+    background: #374151;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.container {
+    width: 100%;
+    padding: 25px;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h2 {
+    color: #4ade80;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* =====================================
+   SETTINGS PANELS
+===================================== */
+
+.settings-panel {
+    background: #0f172a;
+    border: 1px solid #202b40;
+    border-radius: 13px;
+    padding: 23px;
+    width: 100%;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-size: 17px;
+    color: #f9fafb;
+    margin-bottom: 7px;
+}
+
+.panel-heading p {
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   ACCOUNT INFORMATION
+===================================== */
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 10px;
+}
+
+.account-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.account-details h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.account-details p {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.account-status {
+    color: #4ade80;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+
+.account-link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 17px;
+    color: #4ade80;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.account-link:hover {
+    color: #86efac;
+}
+
+/* =====================================
+   SETTING ITEMS
+===================================== */
+
+.setting-item,
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #263247;
+}
+
+.setting-item:last-of-type,
+.data-item:last-of-type {
+    border-bottom: none;
+}
+
+.setting-description,
+.data-description {
+    min-width: 0;
+}
+
+.setting-description h3,
+.data-description h3 {
+    color: #f9fafb;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.setting-description p,
+.data-description p {
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   TOGGLE SWITCH
+===================================== */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #374151;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 4px;
+    top: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: .25s;
+}
+
+.switch input:checked + .slider {
+    background: #16a34a;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+.switch input:focus-visible + .slider {
+    outline: 2px solid #4ade80;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.save-btn,
+.secondary-btn,
+.danger-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.save-btn {
+    background: #16a34a;
+    border: none;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #15803d;
+}
+
+.secondary-btn {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+.secondary-btn:hover {
+    background: #374151;
+    border-color: #4ade80;
+}
+
+.danger-btn {
+    background: rgba(239, 68, 68, .1);
+    border: 1px solid rgba(239, 68, 68, .35);
+    color: #f87171;
+    white-space: nowrap;
+}
+
+.danger-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+.message {
+    min-height: 16px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   DANGER ZONE
+===================================== */
+
+.danger-panel {
+    border-color: rgba(239, 68, 68, .35);
+}
+
+.danger-panel .panel-heading h2 {
+    color: #f87171;
+}
+
+/* =====================================
+   APP VERSION
+===================================== */
+
+.app-version {
+    text-align: center;
+    padding: 15px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.app-version span {
+    display: block;
+    margin-top: 5px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 15px;
+    color: #9ca3af;
+    font-size: 13px;
+    border-top: 1px solid #374151;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 750px) {
+
+    .container {
+        padding: 20px;
+    }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 550px) {
+
+    .header {
+        padding: 14px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .header-left {
+        gap: 11px;
+    }
+
+    .header-right {
+        display: none;
+    }
+
+    .container {
+        padding: 17px 13px;
+    }
+
+    .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .settings-panel {
+        padding: 17px;
+    }
+
+    .account-info {
+        padding: 14px;
+    }
+
+    .setting-item,
+    .data-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .setting-item {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .data-item button {
+        width: 100%;
+    }
+
+    .data-item > div:last-child {
+        width: 100%;
+    }
+
+    .settings-actions {
+        justify-content: stretch;
+    }
+
+    .save-btn {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   VERY SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .menu-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .container {
+        padding: 14px 10px;
+    }
+
+    .settings-panel {
+        padding: 14px;
+    }
+
+}

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>JayTracks - Savings</title>
+    <link rel="stylesheet" href="Savings.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>🟢 JayTracks</h2>
+        <button class="close-btn" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+        <div>
+            <h3 id="sidebarUserName">User</h3>
+            <p>Personal Finance</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <p class="menu-label">MAIN MENU</p>
+        <a href="Overview.html" class="nav-link"><span>▦</span>Overview</a>
+        <a href="Expenses.html" class="nav-link"><span>💸</span>Expenses</a>
+        <a href="Savings.html" class="nav-link active"><span>🐷</span>Savings</a>
+
+        <p class="menu-label">PERSONAL</p>
+        <a href="Account.html" class="nav-link"><span>👤</span>Account</a>
+        <a href="Settings.html" class="nav-link"><span>⚙️</span>Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logoutBtn">
+            <span>↪</span> Logout
+        </button>
+    </div>
+</aside>
+
+<div class="main-wrapper">
+
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">☰</button>
+            <h1>🟢 JayTracks</h1>
+        </div>
+
+        <div class="header-right" id="currentDate"></div>
+    </header>
+
+    <main class="container">
+
+        <section class="section-heading">
+            <h2>Savings Management</h2>
+            <p>Track your regular savings and emergency funds.</p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-grid">
+
+            <div class="summary-card savings">
+                <span class="summary-icon">🐷</span>
+                <h3>Total Savings</h3>
+                <p class="amount" id="totalSavings">₱0.00</p>
+            </div>
+
+            <div class="summary-card emergency">
+                <span class="summary-icon">🛡️</span>
+                <h3>Emergency Funds</h3>
+                <p class="amount" id="totalEmergency">₱0.00</p>
+            </div>
+
+            <div class="summary-card records">
+                <span class="summary-icon">📝</span>
+                <h3>Savings Records</h3>
+                <p class="amount" id="totalRecords">0</p>
+            </div>
+
+            <div class="summary-card monthly">
+                <span class="summary-icon">📅</span>
+                <h3>This Month's Savings</h3>
+                <p class="amount" id="monthlySavings">₱0.00</p>
+            </div>
+
+        </section>
+
+        <!-- REGULAR SAVINGS CONTRIBUTIONS -->
+        <section class="content-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>🐷 Regular Savings Contributions</h2>
+                    <p>Add money to your regular savings.</p>
+                </div>
+            </div>
+
+            <div class="form-card regular-savings-input-card">
+
+                <h3>➕ Add Savings Contribution</h3>
+
+                <p class="form-description">
+                    Record the amount you want to add to your regular savings.
+                </p>
+
+                <form id="regularSavingsForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="regularSavingsAmount">Amount (₱)</label>
+                            <input
+                                type="number"
+                                id="regularSavingsAmount"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter amount"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="regularSavingsDate">Date</label>
+                            <input
+                                type="date"
+                                id="regularSavingsDate"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="regular-savings-btn">
+                        + Add Contribution
+                    </button>
+
+                    <p id="regularSavingsMessage" class="message" role="status"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- EMERGENCY FUND CONTRIBUTIONS -->
+        <section class="content-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>🛡️ Emergency Fund Contributions</h2>
+                    <p>Add money to your emergency fund for unexpected expenses.</p>
+                </div>
+            </div>
+
+            <div class="form-card emergency-input-card">
+
+                <h3>➕ Add Emergency Contribution</h3>
+
+                <p class="form-description">
+                    Record the amount you want to add to your emergency fund.
+                </p>
+
+                <form id="emergencyForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="emergencyAmount">Amount (₱)</label>
+                            <input
+                                type="number"
+                                id="emergencyAmount"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter amount"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="emergencyDate">Date</label>
+                            <input type="date" id="emergencyDate" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="emergency-btn">
+                        + Add Contribution
+                    </button>
+
+                    <p id="emergencyMessage" class="message" role="status"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- REGULAR SAVINGS HISTORY -->
+        <section class="content-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>📋 Savings History</h2>
+                    <p>Your regular savings records from your Expenses page and Savings page.</p>
+                </div>
+            </div>
+
+            <div class="history-card">
+
+                <div class="history-controls">
+                    <input type="date" id="historyDate">
+
+                    <button type="button" id="showAllSavings" class="secondary-btn">
+                        Show All
+                    </button>
+                </div>
+
+                <div id="savingsHistory">
+                    <p class="empty-message">No savings records yet.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EMERGENCY FUND HISTORY -->
+        <section class="content-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>🛡️ Emergency Fund History</h2>
+                    <p>Your recorded emergency fund contributions.</p>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div id="emergencyHistory">
+                    <p class="empty-message">No emergency contributions yet.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 JayTracks. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script src="Savings.js"></script>
+</body>
+</html>

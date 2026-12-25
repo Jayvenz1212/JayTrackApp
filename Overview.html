@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>JayTracks - Overview</title>
+    <link rel="stylesheet" href="Overview.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>🟢 JayTracks</h2>
+        <button class="close-btn" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+        <div>
+            <h3 id="sidebarUserName">User</h3>
+            <p>Personal Finance</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="Overview.html" class="nav-link active">
+            <span>▦</span>Overview
+        </a>
+        <a href="Expenses.html" class="nav-link">
+            <span>💸</span>Expenses
+        </a>
+        <a href="Savings.html" class="nav-link">
+            <span>🐷</span>Savings
+        </a>
+        <p class="menu-label">PERSONAL</p>
+
+        <a href="Account.html" class="nav-link">
+            <span>👤</span>Account
+        </a>
+        <a href="Settings.html" class="nav-link">
+            <span>⚙️</span>Settings
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logoutBtn">
+            <span>↪</span> Logout
+        </button>
+    </div>
+</aside>
+
+<div class="main-wrapper">
+
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">☰</button>
+            <h1>🟢 JayTracks</h1>
+        </div>
+
+        <div class="header-right" id="currentDate"></div>
+    </header>
+
+    <main class="container">
+
+        <!-- FINANCIAL OVERVIEW -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Financial Overview</h2>
+                    <p>Your overall financial summary</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-card income">
+                    <span class="summary-icon">💰</span>
+                    <h3>Total Income</h3>
+                    <p class="amount" id="totalIncome">₱0.00</p>
+                </div>
+
+                <div class="summary-card expense">
+                    <span class="summary-icon">💸</span>
+                    <h3>Total Expenses</h3>
+                    <p class="amount" id="totalExpenses">₱0.00</p>
+                </div>
+
+                <div class="summary-card savings">
+                    <span class="summary-icon">🐷</span>
+                    <h3>Total Savings</h3>
+                    <p class="amount" id="totalSavings">₱0.00</p>
+                </div>
+
+                <div class="summary-card emergency">
+                    <span class="summary-icon">🛡️</span>
+                    <h3>Emergency Funds</h3>
+                    <p class="amount" id="totalEmergencyFunds">₱0.00</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BUDGET BREAKDOWN -->
+        <section class="budget-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Budget Breakdown</h2>
+                    <p>A 50 / 30 / 20 guide based on your recorded income.</p>
+                </div>
+            </div>
+
+            <div class="budget-grid">
+
+                <div class="budget-card needs-card">
+                    <div class="budget-card-top">
+                        <div>
+                            <span class="budget-icon">🏠</span>
+                            <h3>Needs</h3>
+                            <p>Transportation, Food, School Expenses</p>
+                        </div>
+                        <span class="budget-percentage">50%</span>
+                    </div>
+
+                    <div class="budget-amounts">
+                        <div>
+                            <span>Recommended</span>
+                            <strong id="needsRecommended">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Actual Spent</span>
+                            <strong id="needsActual">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="budget-progress-track">
+                        <div class="budget-progress needs-progress"
+                            id="needsProgress"></div>
+                    </div>
+
+                    <p class="budget-status" id="needsStatus">
+                        No income recorded yet.
+                    </p>
+                </div>
+
+                <div class="budget-card wants-card">
+                    <div class="budget-card-top">
+                        <div>
+                            <span class="budget-icon">🛍️</span>
+                            <h3>Wants</h3>
+                            <p>Personal, Other</p>
+                        </div>
+                        <span class="budget-percentage">30%</span>
+                    </div>
+
+                    <div class="budget-amounts">
+                        <div>
+                            <span>Recommended</span>
+                            <strong id="wantsRecommended">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Actual Spent</span>
+                            <strong id="wantsActual">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="budget-progress-track">
+                        <div class="budget-progress wants-progress"
+                            id="wantsProgress"></div>
+                    </div>
+
+                    <p class="budget-status" id="wantsStatus">
+                        No income recorded yet.
+                    </p>
+                </div>
+
+                <div class="budget-card savings-budget-card">
+                    <div class="budget-card-top">
+                        <div>
+                            <span class="budget-icon">🐷</span>
+                            <h3>Savings</h3>
+                            <p>Your recorded savings contributions</p>
+                        </div>
+                        <span class="budget-percentage">20%</span>
+                    </div>
+
+                    <div class="budget-amounts">
+                        <div>
+                            <span>Recommended</span>
+                            <strong id="budgetSavingsRecommended">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Actual Saved</span>
+                            <strong id="budgetSavingsActual">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="budget-progress-track">
+                        <div class="budget-progress savings-budget-progress"
+                            id="budgetSavingsProgress"></div>
+                    </div>
+
+                    <p class="budget-status" id="budgetSavingsStatus">
+                        No income recorded yet.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="budget-note">
+                This is a budgeting guide, not an automatic transfer of money.
+                Actual amounts are based on your saved financial records.
+            </p>
+
+            <p class="budget-unclassified" id="budgetUnclassified"></p>
+        </section>
+
+        <!-- ADD INCOME -->
+        <section class="income-input-section">
+            <div class="income-input-card">
+
+                <div class="income-input-heading">
+                    <div>
+                        <h2>➕ Add Income / Allowance</h2>
+                        <p>Record your income or daily allowance.</p>
+                    </div>
+                </div>
+
+                <form id="incomeForm">
+
+                    <label class="income-period-label">
+                        Select Income Period
+                    </label>
+
+                    <div class="income-period-buttons">
+                        <button type="button"
+                            class="period-btn active"
+                            data-period="Daily"
+                            aria-pressed="true">
+                            Daily
+                        </button>
+
+                        <button type="button"
+                            class="period-btn"
+                            data-period="Weekly"
+                            aria-pressed="false">
+                            Weekly
+                        </button>
+
+                        <button type="button"
+                            class="period-btn"
+                            data-period="Monthly"
+                            aria-pressed="false">
+                            Monthly
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="incomePeriod" value="Daily">
+
+                    <div class="income-input-group">
+                        <div class="income-input-field">
+                            <label for="incomeAmount">Income Amount (₱)</label>
+                            <input
+                                type="number"
+                                id="incomeAmount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="save-income-btn">
+                            Save Income
+                        </button>
+                    </div>
+
+                    <p class="income-input-note">
+                        Your income will be saved under the selected period.
+                    </p>
+
+                    <p id="incomeMessage" class="income-message"
+                        role="status" aria-live="polite"></p>
+
+                </form>
+
+                <!-- INCOME HISTORY -->
+                <div class="income-history-section">
+                    <div class="income-history-heading">
+                        <h3>📋 Income History</h3>
+                        <p>Your recorded income and allowances.</p>
+                    </div>
+
+                    <div id="incomeHistoryList">
+                        <p class="empty-message">No income records yet.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="section dashboard-section">
+            <div class="dashboard-content">
+
+                <!-- CASH FLOW -->
+                <div class="chart-card cashflow-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h2>Cash Flow Overview</h2>
+                            <p id="cashFlowSubtitle">
+                                Income vs Expenses — Last 6 Months
+                            </p>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-dot income-dot"></i>Income</span>
+                            <span><i class="legend-dot expense-dot"></i>Expenses</span>
+                        </div>
+                    </div>
+
+                    <div class="cashflow-chart">
+                        <svg id="cashFlowChart" viewBox="0 0 700 220"
+                            preserveAspectRatio="none"
+                            role="img"
+                            aria-label="Income and expenses over the last six months">
+
+                            <defs>
+                                <linearGradient id="incomeGradient"
+                                    x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#10b981"
+                                        stop-opacity=".35"/>
+                                    <stop offset="100%" stop-color="#10b981"
+                                        stop-opacity="0"/>
+                                </linearGradient>
+
+                                <linearGradient id="expenseGradient"
+                                    x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#f43f5e"
+                                        stop-opacity=".18"/>
+                                    <stop offset="100%" stop-color="#f43f5e"
+                                        stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <g id="chartGridLines"></g>
+                            <path id="incomeArea" class="income-area"></path>
+                            <path id="expenseArea" class="expense-area"></path>
+                            <polyline id="incomeLine" class="income-line"></polyline>
+                            <polyline id="expenseLine" class="expense-line"></polyline>
+                            <g id="incomePoints"></g>
+                            <g id="expensePoints"></g>
+                        </svg>
+                    </div>
+
+                    <div class="chart-months" id="chartMonths"></div>
+                </div>
+
+                <!-- SPENDING -->
+                <div class="chart-card spending-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h2>Spending</h2>
+                            <p id="spendingSubtitle">By category — This Month</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-wrapper">
+                        <div class="donut-chart" id="spendingDonut">
+                            <div class="donut-center">
+                                <h3 id="donutTotal">₱0.00</h3>
+                                <p>Total Spent</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="donut-legend" id="spendingBreakdown">
+                        <p class="empty-message">No spending records yet.</p>
+                    </div>
+                </div>
+
+                <!-- SAVINGS PROGRESS -->
+                <div class="chart-card savings-progress-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h2>Savings Progress</h2>
+                        </div>
+                        <div class="savings-year" id="savingsChartYear"></div>
+                    </div>
+
+                    <div class="savings-chart-container">
+                        <div id="savingsProgressChart" class="savings-bar-chart"></div>
+                    </div>
+                </div>
+
+                <!-- AVAILABLE BALANCE -->
+                <section class="chart-card balance-section">
+                    <div class="chart-heading">
+                        <h2>Available Balance</h2>
+                    </div>
+
+                    <div class="balance-card">
+                        <div class="balance-information">
+                            <span>💳</span>
+                            <h3>Remaining Balance</h3>
+                            <p>Income - Expenses - Savings</p>
+                        </div>
+
+                        <h2 id="remainingBalance">₱0.00</h2>
+                    </div>
+                </section>
+
+                <!-- RECENT TRANSACTIONS -->
+                <section class="chart-card transactions-section">
+                    <div class="chart-heading">
+                        <h2>Recent Transactions</h2>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>🧾 Transaction History</h3>
+                                <p>Your latest financial activities.</p>
+                            </div>
+
+                            <button type="button" class="view-link"
+                                id="openRecentHistory">
+                                Recent History →
+                            </button>
+                        </div>
+
+                        <div id="recentTransactions">
+                            <p class="empty-message">
+                                No recent transactions to display yet.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 JayTracks. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<!-- RECENT HISTORY MODAL -->
+<div class="history-modal" id="recentHistoryModal" aria-hidden="true">
+
+    <div class="history-modal-card" role="dialog"
+         aria-modal="true" aria-labelledby="historyModalTitle">
+
+        <div class="history-modal-header">
+            <div>
+                <h2 id="historyModalTitle">📋 Recent History</h2>
+                <p>All your recorded income and expenses.</p>
+            </div>
+
+            <button type="button" class="history-close-btn"
+                    id="closeRecentHistory" aria-label="Close">
+                ✕
+            </button>
+        </div>
+
+        <div id="recentHistoryList">
+            <p class="empty-message">No records yet.</p>
+        </div>
+
+    </div>
+</div>
+
+<script src="Overview.js"></script>
+</body>
+</html>

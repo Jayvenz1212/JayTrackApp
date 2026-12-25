@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>JayTracks - Manage Account</title>
+
+    <link rel="stylesheet" href="Account.css">
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <h2>🟢 JayTracks</h2>
+        <button class="close-btn" id="closeSidebar">&times;</button>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">U</div>
+
+        <div>
+            <h3 id="sidebarUserName">User</h3>
+            <p>Personal Account</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="Overview.html" class="nav-link">
+            <span>📊</span> Overview
+        </a>
+
+        <a href="Expenses.html" class="nav-link">
+            <span>💸</span> Expenses
+        </a>
+
+        <a href="Savings.html" class="nav-link">
+            <span>💰</span> Savings
+        </a>
+
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="Account.html" class="nav-link active">
+            <span>👤</span> Manage Account
+        </a>
+
+        <a href="Settings.html" class="nav-link">
+            <span>⚙️</span> Settings
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logoutBtn">
+            <span>🚪</span> Log Out
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1>Manage Account</h1>
+        </div>
+
+        <div class="header-right" id="currentDate"></div>
+
+    </header>
+
+    <!-- CONTENT -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>Account Settings</h2>
+            <p>Manage your account information, login methods, and personal preferences.</p>
+        </div>
+
+        <!-- ACCOUNT INFO -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Account Info</h2>
+                    <p>Manage your basic account information.</p>
+                </div>
+                <span class="panel-icon">👤</span>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="account-row">
+                    <div class="account-label">
+                        <strong>Display Name</strong>
+                        <span>Your name displayed in JayTracks.</span>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="accountName"
+                        placeholder="Enter display name"
+                        required
+                    >
+                </div>
+
+                <div class="account-row">
+                    <div class="account-label">
+                        <strong>Username</strong>
+                        <span>Your unique account username.</span>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="accountUsername"
+                        placeholder="Enter username"
+                    >
+                </div>
+
+                <div class="account-row">
+                    <div class="account-label">
+                        <strong>Email</strong>
+                        <span>Your registered email address.</span>
+                    </div>
+
+                    <input
+                        type="email"
+                        id="accountEmail"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="settings-actions">
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+                <p class="message" id="profileMessage"></p>
+
+            </form>
+
+        </section>
+
+        <!-- LOGIN METHODS -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Login Methods</h2>
+                    <p>Manage how you access your JayTracks account.</p>
+                </div>
+                <span class="panel-icon">🔐</span>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Passkey</strong>
+                    <span id="passkeyStatus">Passkey setup is not available yet.</span>
+                </div>
+
+                <span class="status-badge unavailable">Not Set Up</span>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Password</strong>
+                    <span>Your account password.</span>
+                </div>
+
+                <div class="password-display">
+                    <span>••••••••••</span>
+                    <button
+                        type="button"
+                        class="text-btn"
+                        id="togglePasswordForm"
+                    >
+                        Change
+                    </button>
+                </div>
+            </div>
+
+            <form id="passwordForm" class="password-form hidden">
+
+                <h3>Change Password</h3>
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="settings-actions">
+                    <button type="button" class="secondary-btn" id="cancelPassword">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Update Password
+                    </button>
+                </div>
+
+                <p class="message" id="passwordMessage"></p>
+
+            </form>
+
+        </section>
+
+        <!-- PERSONAL -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Personal</h2>
+                    <p>Manage your personal information.</p>
+                </div>
+                <span class="panel-icon">🪪</span>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Age Group</strong>
+                    <span>Your selected age group.</span>
+                </div>
+
+                <select id="ageGroup">
+                    <option value="">Not Set</option>
+                    <option value="Under 13">Under 13</option>
+                    <option value="13–17">13–17</option>
+                    <option value="18–20">18–20</option>
+                    <option value="21+">21+</option>
+                </select>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Birthday</strong>
+                    <span>Your date of birth.</span>
+                </div>
+
+                <input type="date" id="birthday">
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Account Location</strong>
+                    <span>Your selected country or region.</span>
+                </div>
+
+                <select id="accountLocation">
+                    <option value="">Select Location</option>
+                    <option value="Philippines">Philippines</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="settings-actions">
+                <button type="button" class="save-btn" id="savePersonalBtn">
+                    Save Personal Information
+                </button>
+            </div>
+
+            <p class="message" id="personalMessage"></p>
+
+        </section>
+
+        <!-- AGE VERIFICATION -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Check Your Age to Get More Features</h2>
+                    <p>Age verification may be required for certain services.</p>
+                </div>
+                <span class="panel-icon">🛡️</span>
+            </div>
+
+            <div class="verification-box">
+
+                <h3>Age Verification</h3>
+
+                <p>
+                    A future version of JayTracks may support age verification
+                    through a secure third-party provider.
+                </p>
+
+                <p class="verification-note">
+                    This local version does not use your camera, collect ID
+                    images, or verify your age.
+                </p>
+
+                <span class="status-badge unavailable">
+                    Not Available
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- GENDER -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Gender (Optional)</h2>
+                    <p>This information is optional.</p>
+                </div>
+                <span class="panel-icon">⚧</span>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Gender</strong>
+                    <span>You can leave this blank.</span>
+                </div>
+
+                <select id="gender">
+                    <option value="">Prefer not to say</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="settings-actions">
+                <button type="button" class="save-btn" id="saveGenderBtn">
+                    Save
+                </button>
+            </div>
+
+            <p class="message" id="genderMessage"></p>
+
+        </section>
+
+        <!-- LANGUAGE -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Language</h2>
+                    <p>Choose the language used in JayTracks.</p>
+                </div>
+                <span class="panel-icon">🌐</span>
+            </div>
+
+            <div class="account-row">
+                <div class="account-label">
+                    <strong>Language</strong>
+                    <span>Select your preferred language.</span>
+                </div>
+
+                <select id="language">
+                    <option value="English (United States)">English (United States)</option>
+                    <option value="English (United Kingdom)">English (United Kingdom)</option>
+                    <option value="Filipino">Filipino</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-description">
+                    <h3>Automatic Translations</h3>
+                    <p>
+                        Automatically translate supported content when available.
+                    </p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="autoTranslations">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="translation-info">
+                Translations may contain errors. Language preferences in this
+                version are saved locally and do not automatically translate
+                all app content.
+            </div>
+
+            <div class="settings-actions">
+                <button type="button" class="save-btn" id="saveLanguageBtn">
+                    Save Language Settings
+                </button>
+            </div>
+
+            <p class="message" id="languageMessage"></p>
+
+        </section>
+
+        <!-- DELETE ACCOUNT -->
+        <section class="settings-panel danger-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Delete Account</h2>
+                    <p>Permanently remove your login account from this browser.</p>
+                </div>
+                <span class="panel-icon">⚠️</span>
+            </div>
+
+            <p class="danger-description">
+                Deleting your account removes your login record and signs you out.
+                Your tracker records are not automatically deleted.
+            </p>
+
+            <button type="button" class="danger-btn" id="deleteAccountBtn">
+                Delete My Account
+            </button>
+
+            <p class="message" id="deleteMessage"></p>
+
+        </section>
+
+        <div class="app-version">
+            JayTracks
+            <span>Manage Account</span>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 JayTracks. All rights reserved.
+    </footer>
+
+</div>
+
+<script src="Account.js"></script>
+
+</body>
+</html>

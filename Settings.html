@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>JayTracks - Settings</title>
+
+    <link rel="stylesheet" href="Settings.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <h2>🟢 JayTracks</h2>
+        <button class="close-btn" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+        <div>
+            <h3 id="sidebarUserName">User</h3>
+            <p>Personal Finance</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="Overview.html" class="nav-link">
+            <span>▦</span>Overview
+        </a>
+
+        <a href="Expenses.html" class="nav-link">
+            <span>💸</span>Expenses
+        </a>
+
+        <a href="Savings.html" class="nav-link">
+            <span>🐷</span>Savings
+        </a>
+
+        <p class="menu-label">PERSONAL</p>
+
+        <a href="Account.html" class="nav-link">
+            <span>👤</span>Account
+        </a>
+
+        <a href="Settings.html" class="nav-link active">
+            <span>⚙️</span>Settings
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logoutBtn">
+            <span>↪</span> Logout
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+    <header class="header">
+
+        <div class="header-left">
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >☰</button>
+
+            <h1>🟢 JayTracks</h1>
+        </div>
+
+        <div class="header-right" id="currentDate"></div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <div>
+                <h2>Settings</h2>
+                <p>Manage your application preferences and data.</p>
+            </div>
+        </section>
+
+        <!-- ACCOUNT INFORMATION -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>👤 Account Information</h2>
+                    <p>Your current JayTracks account details.</p>
+                </div>
+            </div>
+
+            <div class="account-info">
+
+                <div class="account-avatar">👤</div>
+
+                <div class="account-details">
+                    <h3 id="accountName">User</h3>
+                    <p id="accountEmail">No email available</p>
+                    <span class="account-status">
+                        <span class="status-dot"></span>
+                        Logged in
+                    </span>
+                </div>
+
+            </div>
+
+            <a href="Account.html" class="account-link">
+                Manage Account <span>→</span>
+            </a>
+
+        </section>
+
+        <!-- APP PREFERENCES -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>⚙️ App Preferences</h2>
+                    <p>Customize how you use JayTracks.</p>
+                </div>
+            </div>
+
+            <div class="setting-item">
+
+                <div class="setting-description">
+                    <h3>Confirm Before Deleting</h3>
+                    <p>Ask for confirmation before deleting an expense.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="confirmDelete">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div class="setting-description">
+                    <h3>Show Welcome Message</h3>
+                    <p>Enable or disable the welcome message on supported pages.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="welcomeMessage">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="settings-actions">
+                <button class="save-btn" id="saveSettingsBtn">
+                    Save Preferences
+                </button>
+            </div>
+
+            <p class="message" id="settingsMessage" role="status"></p>
+
+        </section>
+
+        <!-- DATA MANAGEMENT -->
+        <section class="settings-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>💾 Data Management</h2>
+                    <p>Keep a backup of your JayTracks financial records.</p>
+                </div>
+            </div>
+
+            <div class="data-item">
+
+                <div class="data-description">
+                    <h3>Export Backup</h3>
+                    <p>Download a backup of your available financial records and preferences.</p>
+                </div>
+
+                <button class="secondary-btn" id="exportBtn">
+                    ↓ Export Data
+                </button>
+
+            </div>
+
+            <div class="data-item">
+
+                <div class="data-description">
+                    <h3>Restore Backup</h3>
+                    <p>Restore your records using a JayTracks backup JSON file.</p>
+                </div>
+
+                <div>
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                    <button class="secondary-btn" id="importBtn">
+                        ↑ Import Data
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="message" id="backupMessage" role="status"></p>
+
+        </section>
+
+        <!-- DANGER ZONE -->
+        <section class="settings-panel danger-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>⚠️ Danger Zone</h2>
+                    <p>Be careful. These actions can permanently remove saved information.</p>
+                </div>
+            </div>
+
+            <div class="data-item">
+
+                <div class="data-description">
+                    <h3>Clear Financial Data</h3>
+                    <p>Delete your saved expense history and emergency fund information from this device. Your login session will remain.</p>
+                </div>
+
+                <button class="danger-btn" id="clearDataBtn">
+                    Clear Data
+                </button>
+
+            </div>
+
+            <p class="message" id="dangerMessage" role="status"></p>
+
+        </section>
+
+        <section class="app-version">
+            <p>JayTracks Personal Finance</p>
+            <span>Version 1.0</span>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 JayTracks. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script src="Settings.js"></script>
+
+</body>
+</html>

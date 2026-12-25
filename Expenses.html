@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>JayTracks - Expenses</title>
+
+    <link rel="stylesheet" href="Expenses.css">
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <h2>🟢 JayTracks</h2>
+        <button class="close-btn" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+
+        <div>
+            <h3 id="sidebarUserName">User</h3>
+            <p>Personal Finance</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="Overview.html" class="nav-link">
+            <span>▦</span>Overview
+        </a>
+
+        <a href="Expenses.html" class="nav-link active">
+            <span>💸</span>Expenses
+        </a>
+
+        <a href="Savings.html" class="nav-link">
+            <span>🐷</span>Savings
+        </a>
+
+        <p class="menu-label">PERSONAL</p>
+
+        <a href="Account.html" class="nav-link">
+            <span>👤</span>Account
+        </a>
+
+        <a href="Settings.html" class="nav-link">
+            <span>⚙️</span>Settings
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logoutBtn">
+            <span>↪</span> Logout
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-left">
+
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >☰</button>
+
+            <h1>🟢 JayTracks</h1>
+
+        </div>
+
+        <div class="header-right" id="currentDate"></div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+            <div>
+                <h2>Expense Tracker</h2>
+                <p>Record and monitor your daily spending.</p>
+            </div>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <span class="summary-icon">💸</span>
+                <h3>Today's Expenses</h3>
+                <p class="summary-amount" id="todayExpenses">₱0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">📅</span>
+                <h3>This Month</h3>
+                <p class="summary-amount" id="monthlyExpenses">₱0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">🧾</span>
+                <h3>Total Records</h3>
+                <p class="summary-amount" id="totalRecords">0</p>
+            </div>
+
+        </section>
+
+        <!-- ADD EXPENSE -->
+        <section class="panel add-expense-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>➕ Add New Expense</h2>
+                    <p>Enter the details of your spending.</p>
+                </div>
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="expenseName">Expense Name</label>
+                        <input
+                            type="text"
+                            id="expenseName"
+                            placeholder="Example: Lunch"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseCategory">Category</label>
+                        <select id="expenseCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="School Expenses">School Expenses</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (₱)</label>
+                        <input
+                            type="number"
+                            id="expenseAmount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input
+                            type="date"
+                            id="expenseDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="expenseNote">Note (Optional)</label>
+                        <textarea
+                            id="expenseNote"
+                            rows="3"
+                            maxlength="200"
+                            placeholder="Add a short description..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn" id="saveExpenseBtn">
+                        Save Expense
+                    </button>
+                </div>
+
+                <p id="expenseMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- EXPENSE HISTORY -->
+        <section class="panel history-panel">
+
+            <div class="panel-heading history-heading">
+                <div>
+                    <h2>📋 Expense History</h2>
+                    <p>Review your saved expenses.</p>
+                </div>
+
+                <div class="filter-group">
+                    <label for="historyDate">Filter by date</label>
+                    <input type="date" id="historyDate">
+                </div>
+            </div>
+
+            <div class="history-summary">
+                <span>Filtered Total</span>
+                <strong id="filteredTotal">₱0.00</strong>
+            </div>
+
+            <div id="expenseHistory">
+
+                <p class="empty-message">
+                    No expenses recorded yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 JayTracks. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script src="Expenses.js"></script>
+
+</body>
+</html>
